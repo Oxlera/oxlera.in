@@ -1,247 +1,146 @@
-import React, { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
-
+import React, { useEffect } from "react";
+import { useParams, Link, useNavigate } from "react-router-dom";
+import { getBlogBySlug } from "../utils/blogsLoader";
+import MarkdownRenderer from "./MarkdownRenderer";
 
 function BlogDetails() {
-    const { slug } = useParams();
+  const { slug } = useParams();
+  const navigate = useNavigate();
+  const blog = getBlogBySlug(slug);
 
-    const [blog, setBlog] = useState(null);
+  // Scroll to top on page load
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [slug]);
 
-    useEffect(() => {
-        async function fetchBlog() {
-            try {
-                const response = await fetch(
-                    `${import.meta.env.VITE_STRAPI_URL}/api/blogs?filters[Slug][$eq]=${slug}`,
-                    {
-                        headers: {
-                            Authorization: `Bearer ${import.meta.env.VITE_STRAPI_TOKEN}`,
-                        },
-                    }
-                );
-
-                const result = await response.json();
-
-                console.log("Fetched blog data:", result);
-
-                const item = result.data[0];
-
-                setBlog({
-                    id: item.id,
-                    documentId: item.documentId,
-
-                    title: item.Title ?? "",
-                    excerpt: item.Excerpt ?? "",
-                    category: item.category ?? "General",
-
-                    slug: item.Slug ?? item.documentId,
-
-                    author: item.author ?? "Admin",
-
-                    publishDate: item.publishDate ?? item.publishedAt,
-
-                    tags: item.tags
-                        ? item.tags.split(",").map(tag => tag.trim())
-                        : [],
-
-                    content: item.content ?? []
-                });
-
-            } catch (err) {
-                console.error(err);
-            }
-        }
-
-        fetchBlog();
-    }, [slug]);
-
-    if (!blog) {
-        return (
-            <section className="relative min-h-screen bg-[#fbfdfc] pt-28 pb-20 px-6 overflow-hidden">
-                <div className="absolute inset-0 pointer-events-none">
-                    <div className="absolute top-[-20%] left-[-10%] w-[40rem] h-[40rem] bg-emerald-100/30 blur-[120px]" />
-                    <div className="absolute bottom-[-20%] right-[-10%] w-[35rem] h-[35rem] bg-blue-100/30 blur-[120px]" />
-                </div>
-                <div className="relative max-w-4xl mx-auto">
-                    <div className="h-4 w-24 bg-gray-200 rounded animate-pulse mb-10" />
-                    <div className="h-7 w-28 bg-gray-200 rounded-full animate-pulse mb-6" />
-                    <div className="h-12 w-3/4 bg-gray-200 rounded animate-pulse mb-3" />
-                    <div className="h-12 w-1/2 bg-gray-200 rounded animate-pulse mb-6" />
-                    <div className="h-5 w-full bg-gray-200 rounded animate-pulse mb-2" />
-                    <div className="h-5 w-4/5 bg-gray-200 rounded animate-pulse mb-8" />
-                    <div className="flex gap-3 mb-8">
-                        <div className="w-12 h-12 rounded-full bg-gray-200 animate-pulse" />
-                        <div className="flex flex-col gap-2 justify-center">
-                            <div className="h-4 w-32 bg-gray-200 rounded animate-pulse" />
-                            <div className="h-3 w-24 bg-gray-200 rounded animate-pulse" />
-                        </div>
-                    </div>
-                    <div className="space-y-4 mt-10">
-                        {[...Array(4)].map((_, i) => (
-                            <div key={i} className="h-5 bg-gray-200 rounded animate-pulse" style={{ width: `${[100, 90, 95, 75][i]}%` }} />
-                        ))}
-                    </div>
-                </div>
-            </section>
-        );
-    }
-
+  if (!blog) {
     return (
-        <section className="relative min-h-screen bg-[#fbfdfc] pt-28 pb-20 px-6 overflow-hidden">
-
-            {/* Background */}
-            <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                <div className="absolute top-[-20%] left-[-10%] w-[40rem] h-[40rem] bg-emerald-100/30 blur-[120px]" />
-                <div className="absolute bottom-[-20%] right-[-10%] w-[35rem] h-[35rem] bg-blue-100/30 blur-[120px]" />
-            </div>
-
-            <div className="relative max-w-4xl mx-auto">
-
-                {/* Back */}
-                <button
-                    onClick={() => window.history.back()}
-                    className="mb-10 text-sm font-medium text-slate-500 hover:text-emerald-700"
-                >
-                    ← Back to blogs
-                </button>
-
-                {/* Category */}
-                <span className="inline-flex px-4 py-2 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-widest">
-                    {blog.category}
-                </span>
-
-                {/* Title */}
-                <h1 className="mt-6 text-4xl md:text-6xl font-bold leading-tight text-slate-900">
-                    {blog.title}
-                </h1>
-
-                {/* Excerpt */}
-                <p className="mt-5 text-lg text-slate-600 leading-relaxed">
-                    {blog.excerpt}
-                </p>
-
-                {/* Author + Date */}
-                <div className="mt-8 flex items-center gap-4">
-
-                    <div className="w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center font-bold text-emerald-700">
-                        {blog.author?.charAt(0)}
-                    </div>
-
-                    <div>
-                        <div className="font-semibold text-slate-900">
-                            {blog.author}
-                        </div>
-
-                        <div className="text-sm text-slate-500">
-                            {new Date(
-                                blog.publishDate
-                            ).toLocaleDateString(
-                                "en-US",
-                                {
-                                    year: "numeric",
-                                    month: "long",
-                                    day: "numeric"
-                                }
-                            )}
-                        </div>
-                    </div>
-
-                </div>
-
-                {/* Tags */}
-                <div className="flex flex-wrap gap-2 mt-8">
-                    {blog.tags?.map((tag, index) => (
-                        <span
-                            key={index}
-                            className="text-xs px-3 py-2 bg-slate-100 rounded-full text-slate-700"
-                        >
-                            #{tag}
-                        </span>
-                    ))}
-                </div>
-
-                {/* Divider */}
-                <article className="max-w-none mt-12">
-                    {blog.content?.map((block, index) => {
-                        switch (block.type) {
-                            case "heading":
-                                if (block.level === 1) {
-                                    return (
-                                        <h1
-                                            key={index}
-                                            className="text-5xl font-bold mt-10 mb-6 text-slate-900"
-                                        >
-                                            {block.children?.map(child => child.text).join("")}
-                                        </h1>
-                                    );
-                                }
-
-                                if (block.level === 2) {
-                                    return (
-                                        <h2
-                                            key={index}
-                                            className="text-3xl font-semibold mt-8 mb-4 text-slate-800"
-                                        >
-                                            {block.children?.map(child => child.text).join("")}
-                                        </h2>
-                                    );
-                                }
-
-                                if (block.level === 3) {
-                                    return (
-                                        <h3
-                                            key={index}
-                                            className="text-2xl font-semibold mt-6 mb-3"
-                                        >
-                                            {block.children?.map(child => child.text).join("")}
-                                        </h3>
-                                    );
-                                }
-
-                                return null;
-
-                            case "paragraph":
-                                return (
-                                    <p
-                                        key={index}
-                                        className="text-lg text-slate-600 leading-8 mb-6"
-                                    >
-                                        {block.children?.map(child => child.text).join("")}
-                                    </p>
-                                );
-
-                            case "list":
-                                return (
-                                    <ul
-                                        key={index}
-                                        className="list-disc ml-6 mb-6 space-y-2"
-                                    >
-                                        {block.children?.map((item, i) => (
-                                            <li key={i}>
-                                                {item.children?.map(c => c.text).join("")}
-                                            </li>
-                                        ))}
-                                    </ul>
-                                );
-
-                            case "quote":
-                                return (
-                                    <blockquote
-                                        key={index}
-                                        className="border-l-4 border-emerald-500 pl-6 italic text-slate-500 my-8"
-                                    >
-                                        {block.children?.map(child => child.text).join("")}
-                                    </blockquote>
-                                );
-
-                            default:
-                                return null;
-                        }
-                    })}
-                </article>
-
-
-            </div>
-        </section>
+      <section className="relative min-h-[80vh] flex items-center justify-center pt-32 pb-20 px-6">
+        <div className="max-w-md mx-auto text-center bg-white/80 backdrop-blur-xl p-10 rounded-3xl border border-emerald-100 shadow-xl">
+          <div className="w-16 h-16 mx-auto mb-5 rounded-2xl bg-emerald-50 text-emerald-800 flex items-center justify-center font-bold text-2xl">
+            404
+          </div>
+          <h1 className="text-2xl font-bold text-slate-900 mb-3">
+            Article Not Found
+          </h1>
+          <p className="text-sm text-slate-600 mb-6">
+            The blog article you are looking for does not exist or may have been moved.
+          </p>
+          <Link
+            to="/publications/blogs"
+            className="inline-flex px-6 py-3 bg-emerald-900 text-white font-bold rounded-xl hover:bg-black transition-all shadow-md text-sm"
+          >
+            ← Back to all articles
+          </Link>
+        </div>
+      </section>
     );
+  }
+
+  return (
+    <section className="relative min-h-screen bg-[#fbfdfc] pt-32 pb-24 px-5 sm:px-8">
+
+      {/* AMBIENT BACKGROUND GLOW */}
+      <div className="absolute top-10 left-1/4 w-[500px] h-[500px] bg-emerald-300/10 blur-[180px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-emerald-500/10 blur-[180px] rounded-full pointer-events-none" />
+
+      <div className="relative max-w-4xl mx-auto">
+
+        {/* Back Link */}
+        <Link
+          to="/publications/blogs"
+          className="inline-flex items-center gap-2 mb-10 text-sm font-semibold text-slate-500 hover:text-emerald-900 transition-colors group"
+        >
+          <span className="group-hover:-translate-x-1 transition-transform">←</span>
+          Back to all articles
+        </Link>
+
+        {/* Article Meta Header */}
+        <div className="mb-12">
+          
+          <div className="flex items-center gap-3 mb-6">
+            <span className="px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-widest">
+              {blog.category}
+            </span>
+            <span className="text-xs text-slate-400 font-medium">
+              {blog.readTime}
+            </span>
+          </div>
+
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-slate-900 leading-[1.12] tracking-tight">
+            {blog.title}
+          </h1>
+
+          {blog.excerpt && (
+            <p className="mt-6 text-xl text-slate-600 leading-relaxed font-normal">
+              {blog.excerpt}
+            </p>
+          )}
+
+          {/* Author & Published Info */}
+          <div className="mt-8 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3.5">
+              <div className="w-11 h-11 rounded-full bg-emerald-900 text-white flex items-center justify-center font-bold text-base shadow-sm">
+                {blog.author?.charAt(0) || "O"}
+              </div>
+              <div>
+                <div className="font-bold text-slate-900 text-sm">
+                  {blog.author}
+                </div>
+                <div className="text-xs text-slate-500">
+                  Published on{" "}
+                  {new Date(blog.publishDate).toLocaleDateString("en-US", {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric",
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* Tags */}
+            <div className="flex flex-wrap gap-1.5">
+              {blog.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="text-xs px-3 py-1 bg-white border border-emerald-100 rounded-full text-slate-600 font-medium"
+                >
+                  #{tag}
+                </span>
+              ))}
+            </div>
+          </div>
+
+        </div>
+
+        {/* Content Divider */}
+        <div className="h-px bg-emerald-100/80 mb-12" />
+
+        {/* Article Body (Markdown) */}
+        <div className="bg-white/80 backdrop-blur-sm rounded-3xl p-7 sm:p-12 border border-emerald-100/60 shadow-sm">
+          <MarkdownRenderer content={blog.content} />
+        </div>
+
+        {/* Footer Back & CTA */}
+        <div className="mt-14 pt-8 border-t border-emerald-100 flex items-center justify-between">
+          <Link
+            to="/publications/blogs"
+            className="text-sm font-bold text-emerald-800 hover:text-emerald-950 transition-colors"
+          >
+            ← View all articles
+          </Link>
+
+          <Link
+            to="/contact"
+            className="px-6 py-2.5 bg-emerald-900 text-white text-xs font-bold rounded-full hover:bg-black transition-all shadow-md"
+          >
+            Contact our advisory team
+          </Link>
+        </div>
+
+      </div>
+    </section>
+  );
 }
+
 export default BlogDetails;

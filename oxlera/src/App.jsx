@@ -3,29 +3,21 @@ import { AnimatePresence, motion } from "framer-motion";
 
 import Header from './components/Header';
 import Hero from './components/Hero';
-import Features from './components/Features';
-import Divisions from './components/Divisions';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
 import About from './components/About';
-import NatureSection from "./components/NatureSection";
+import Contact from './components/Contact';
+import ContactPage from './components/ContactPage';
+import Footer from './components/Footer';
 import CarbonCalculator from './components/CarbonCalculator';
 import ResearchPapers from './components/ResearchPapers';
-// import CaseStudies from './components/CaseStudies';
 import Blogs from './components/Blogs';
 import Careers from "./components/Careers";
 import BlogDetails from "./components/BlogDetails";
-
-
 
 function HomePage() {
   return (
     <>
       <Hero />
       <About />
-      <Features />
-      <Divisions />
-      <NatureSection />
       <Contact />
     </>
   );
@@ -51,10 +43,13 @@ function AnimatedRoutes() {
       >
         <Routes location={location}>
           <Route path="/" element={<HomePage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/publications/blogs" element={<Blogs />} />
+          <Route path="/blogs" element={<Blogs />} />
+          <Route path="/blogs/:slug" element={<BlogDetails />} />
+          <Route path="/publications/blogs/:slug" element={<BlogDetails />} />
           <Route path="/carbon-emission-calculator" element={<CarbonCalculator />} />
           <Route path="/publications/research-papers" element={<ResearchPapers />} />
-          <Route path="/publications/blogs" element={<Blogs />} />
-          <Route path="/blogs/:slug" element={<BlogDetails />} />
           <Route path="/careers" element={<Careers />} />
         </Routes>
       </motion.div>
@@ -99,7 +94,6 @@ function App() {
 
           <Footer />
         </div>
-
 
       </div>
     </BrowserRouter>

@@ -1,114 +1,96 @@
 import React from "react";
+import purposeImg from "../assets/purpose.jpg";
+import visionImg from "../assets/vision.jpg";
 
 function About() {
   return (
-    <section className="relative py-24 sm:py-28 md:py-32 px-5 sm:px-8">
+    <section id="about" className="relative py-24 sm:py-32 px-5 sm:px-8 space-y-28 md:space-y-36">
 
-      <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+      {/* AMBIENT GLOW */}
+      <div className="absolute top-1/4 left-[-10%] w-[500px] h-[500px] bg-emerald-400/10 blur-[150px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-1/4 right-[-10%] w-[500px] h-[500px] bg-emerald-500/10 blur-[150px] rounded-full pointer-events-none" />
 
-        {/* LEFT */}
-        <div className="flex flex-col">
-
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold text-slate-900 leading-[1.05] tracking-[-0.03em]">
-            Carbon Intelligence
-            <br />
-            for a Sustainable Future
-          </h2>
-
-          <p className="mt-4 text-lg sm:text-xl text-emerald-900 font-medium italic">
-            Precision meets verified carbon accounting.
-          </p>
-
-          <p className="mt-6 text-slate-600 text-base sm:text-lg leading-relaxed max-w-md">
-            We help organisations measure emissions, generate verified carbon credits,
-            and transform sustainability data into actionable climate impact.
-          </p>
-
-          {/* STATS (MATCH FEATURES CARD SYSTEM) */}
-          <div className="mt-10 grid grid-cols-3 gap-4 max-w-md">
-
-            {[
-              { value: "1B+", label: "CO₂ Measured" },
-              { value: "100+", label: "Companies" },
-              { value: "300+", label: "Projects" },
-            ].map((stat, i) => (
-              <div
-                key={i}
-                className="p-4 bg-white/60 backdrop-blur-xl rounded-2xl
-                           border border-emerald-100/40 shadow-sm"
-              >
-                <p className="text-xl font-bold text-emerald-900">
-                  {stat.value}
-                </p>
-                <p className="text-[10px] uppercase text-slate-500 tracking-wider">
-                  {stat.label}
-                </p>
-              </div>
-            ))}
-
-          </div>
-
-          {/* CTA */}
-          <div className="mt-10 flex flex-col sm:flex-row gap-4">
-
-            <button className="px-7 py-3 bg-emerald-900 text-white font-semibold rounded-xl shadow-lg hover:bg-emerald-800 transition-all hover:-translate-y-1 active:scale-95">
-              Explore Platform
-            </button>
-
-            <button className="px-7 py-3 bg-white/60 backdrop-blur-xl border border-emerald-100/40 text-emerald-900 font-semibold rounded-xl hover:bg-emerald-50 transition-all">
-              Learn More
-            </button>
-
-          </div>
-
-        </div>
-
-        {/* RIGHT */}
-        <div className="relative flex justify-center">
-
-          {/* keep ONE consistent ambient blob (same system as Features) */}
-          <div className="absolute w-[480px] h-[480px] bg-emerald-300/20 blur-3xl rounded-full" />
-
-          <div className="relative z-10 w-full max-w-[420px] p-10
-                          bg-white/60 backdrop-blur-xl
-                          rounded-3xl border border-emerald-100/40
-                          shadow-sm hover:shadow-xl hover:shadow-emerald-900/10
-                          transition-all duration-500">
-
-            <p className="text-sm text-slate-600 leading-relaxed">
-              Oxlera builds the infrastructure for carbon credit generation,
-              enabling transparent emissions tracking and global climate accountability.
-            </p>
-
-            <ul className="mt-7 space-y-3">
-              {[
-                "GHG Protocol-aligned Scope 1, 2 & 3 tracking",
-                "Audit-ready ESG & BRSR reporting",
-                "Verified carbon credit generation",
-                "Real-time emissions dashboard",
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-2.5">
-                  <div className="mt-0.5 w-4 h-4 flex-shrink-0 rounded-full bg-emerald-100 flex items-center justify-center">
-                    <div className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
-                  </div>
-                  <span className="text-xs text-slate-600 leading-relaxed">{item}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-8 h-1 w-full bg-emerald-100 rounded-full overflow-hidden">
-              <div className="h-full w-[70%] bg-gradient-to-r from-emerald-400 to-emerald-600 rounded-full" />
+      {/* 1. OUR PURPOSE */}
+      <div className="relative max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          
+          {/* TEXT */}
+          <div className="flex flex-col">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="h-px w-10 bg-emerald-400" />
+              <span className="text-emerald-800 font-bold tracking-[0.25em] uppercase text-xs">
+                Our Purpose
+              </span>
             </div>
 
-            <p className="mt-3 text-xs text-emerald-800 font-semibold">
-              Verified Carbon Infrastructure
-            </p>
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold text-slate-900 leading-[1.1] tracking-[-0.03em]">
+              Our Planet.{" "}
+              <span className="text-emerald-800 font-serif italic font-normal">
+                Our Responsibility.
+              </span>
+            </h2>
 
+            <p className="mt-8 text-lg sm:text-xl text-slate-600 leading-relaxed font-normal">
+              The future of industry and the future of our planet are interconnected. We believe meaningful progress comes from rethinking how businesses operate, innovate, and grow.
+            </p>
+          </div>
+
+          {/* IMAGE */}
+          <div className="relative flex justify-center">
+            <div className="relative w-full max-w-xl group overflow-hidden rounded-3xl border border-emerald-100/60 shadow-xl bg-white/40 backdrop-blur-sm">
+              <img
+                src={purposeImg}
+                alt="Our Purpose — Our Planet, Our Responsibility"
+                className="w-full h-[340px] sm:h-[400px] object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
+            </div>
           </div>
 
         </div>
-
       </div>
+
+      {/* 2. OUR VISION */}
+      <div className="relative max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          
+          {/* IMAGE (Alternating layout on large screens) */}
+          <div className="relative flex justify-center order-2 lg:order-1">
+            <div className="relative w-full max-w-xl group overflow-hidden rounded-3xl border border-emerald-100/60 shadow-xl bg-white/40 backdrop-blur-sm">
+              <img
+                src={visionImg}
+                alt="Our Vision — A World Where Progress and Sustainability Move Together"
+                className="w-full h-[340px] sm:h-[400px] object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
+            </div>
+          </div>
+
+          {/* TEXT */}
+          <div className="flex flex-col order-1 lg:order-2">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="h-px w-10 bg-emerald-400" />
+              <span className="text-emerald-800 font-bold tracking-[0.25em] uppercase text-xs">
+                Our Vision
+              </span>
+            </div>
+
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold text-slate-900 leading-[1.1] tracking-[-0.03em]">
+              A World Where{" "}
+              <span className="text-emerald-800 font-serif italic font-normal">
+                Progress and Sustainability
+              </span>{" "}
+              Move Together.
+            </h2>
+
+            <p className="mt-8 text-lg sm:text-xl text-slate-600 leading-relaxed font-normal">
+              We envision a future where environmental responsibility is embedded into every decision, where innovation drives efficiency, and where industries grow with a smaller environmental footprint.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
     </section>
   );
 }
